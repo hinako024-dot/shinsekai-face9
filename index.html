@@ -36,6 +36,15 @@
       transform: scale(1.03);
     }
 
+    .photo {
+      width: 180px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #eee;
+    }
+
     .name {
       font-size: 22px;
       font-weight: bold;
@@ -58,6 +67,48 @@
       font-size: 20px;
       line-height: 2;
     }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 760px;
+      margin: 20px auto;
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .result-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .rank {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card {
+        width: 160px;
+      }
+
+      .photo {
+        width: 140px;
+        height: 190px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -67,10 +118,12 @@
 
   <div class="battle">
     <div class="card" onclick="choose(0)">
+      <img id="img1" class="photo">
       <div class="name" id="name1"></div>
     </div>
 
     <div class="card" onclick="choose(1)">
+      <img id="img2" class="photo">
       <div class="name" id="name2"></div>
     </div>
   </div>
@@ -81,16 +134,117 @@
 
   <script>
     const trainees = [
-      { name: "練習生A", score: 1500 },
-      { name: "練習生B", score: 1500 },
-      { name: "練習生C", score: 1500 },
-      { name: "練習生D", score: 1500 },
-      { name: "練習生E", score: 1500 },
-      { name: "練習生F", score: 1500 },
-      { name: "練習生G", score: 1500 },
-      { name: "練習生H", score: 1500 },
-      { name: "練習生I", score: 1500 },
-      { name: "練習生J", score: 1500 }
+      {
+        name: "DAIKI",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/katodaiki_4.jpg",
+        score: 1500
+      },
+      {
+        name: "ISSA",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/yanagiyaissa_2.jpg",
+        score: 1500
+      },
+      {
+        name: "KEITO",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/onokeito_4.jpg",
+        score: 1500
+      },
+      {
+        name: "KOSUKE",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/teruikosuke_2.jpg",
+        score: 1500
+      },
+      {
+        name: "RYOGA",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/iizukaryoga_2.jpg",
+        score: 1500
+      },
+      {
+        name: "RYUJI",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/sugiyamaryuji_2.jpg",
+        score: 1500
+      },
+      {
+        name: "SHINHAENG",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/ohshinhaeng_4.jpg",
+        score: 1500
+      },
+      {
+        name: "SIYOUNG",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/parksiyoung_2.jpg",
+        score: 1500
+      },
+      {
+        name: "TOWA",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/hamadatowa_4.jpg",
+        score: 1500
+      },
+      {
+        name: "YOSHIKI",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/yadayoshiki_2.jpg",
+        score: 1500
+      },
+      {
+        name: "YUKI",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/yadayoshiki_2.jpg",
+        score: 1500
+     },
+      {
+        name: "YURA",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/abeyura_4.jpg",
+        score: 1500
+      },
+      {
+        name: "RICKEY",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/chenrickey_4.jpg",
+        score: 1500
+      },
+      {
+        name: "OSUKE",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/tsuchidaosuke_2.jpg",
+        score: 1500
+      },
+      {
+        name: "K.TAKUTO",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/kumabetakuto_4.jpg",
+        score: 1500
+     },
+      {
+        name: "GOTEN",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/kurahashigoten_2.jpg",
+        score: 1500
+      },
+      {
+        name: "HYEONSEUNG",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/yoohyeonseung_2.jpg",
+        score: 1500
+      },
+      {
+        name: "YUMA",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/okadayuma_4.jpg",
+        score: 1500
+      },
+      {
+        name: "ADAM",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/adamnagai_2.jpg",
+        score: 1500
+      },
+      {
+        name: "KOSHIRO",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/aonumakoshiro_4.jpg",
+        score: 1500
+      },
+      {
+        name: "KO.REN",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/koshimizuren_2.jpg",
+        score: 1500
+      },
+      {
+        name: "CHISATO",
+        image: "https://produce101.jp/static/produce101audition/download/Jymw4x27ZSscg7uDEk/thumbnail/kobayashichisato_4.jpg",
+        score: 1500
+        
+      }
     ];
 
     let pair = [];
@@ -109,6 +263,8 @@
 
       document.getElementById("name1").textContent = trainees[first].name;
       document.getElementById("name2").textContent = trainees[second].name;
+      document.getElementById("img1").src = trainees[first].image;
+      document.getElementById("img2").src = trainees[second].image;
     }
 
     function choose(selectedIndex) {
@@ -134,10 +290,19 @@
       const top9 = sorted.slice(0, 9);
 
       let html = "<h2>あなたの好き顔9選</h2>";
+      html += '<div class="result-grid">';
 
       top9.forEach((person, index) => {
-        html += `${index + 1}. ${person.name}<br>`;
+        html += `
+          <div class="result-card">
+            <img src="${person.image}">
+            <div class="rank">${index + 1}位</div>
+            <div>${person.name}</div>
+          </div>
+        `;
       });
+
+      html += "</div>";
 
       document.getElementById("result").innerHTML = html;
     }
